@@ -1,0 +1,19 @@
+<div class="theatres-container">
+    <h1>Our Theatres</h1>
+    <div class="theatre-grid">
+        <mat-card *ngFor="let theatre of theatres$ | async" class="theatre-card">
+            <img mat-card-image [src]="theatre.image" [alt]="theatre.name">
+            <mat-card-header>
+                <mat-card-title>{{ theatre.name }}</mat-card-title>
+                <mat-card-subtitle>{{ theatre.location }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="facilities">
+                    <span *ngFor="let facility of theatre.facilities" class="facility-badge">
+                        {{ facility }}
+                    </span>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

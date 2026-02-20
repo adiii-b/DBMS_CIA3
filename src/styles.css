@@ -1,1 +1,88 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-color: #7c3aed;
+    /* Electric Violet */
+    --accent-color: #00e5ff;
+    /* Cyan Neon */
+    --bg-dark: #0f172a;
+    /* Midnight Blue */
+    --bg-card: #1e293b;
+    /* Dark Slate */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.3);
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    background-image: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 229, 255, 0.1) 0%, transparent 40%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Material Overrides for Dark Theme */
+.mat-mdc-card {
+    background-color: var(--glass-bg) !important;
+    backdrop-filter: blur(10px);
+    color: var(--text-primary) !important;
+    border: var(--glass-border);
+    border-radius: 16px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mat-mdc-raised-button.mat-primary {
+    background: linear-gradient(135deg, var(--primary-color), #6200ea) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 14px 0 rgba(124, 58, 237, 0.4) !important;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 0 24px;
+}
+
+.mat-mdc-raised-button.mat-primary:hover {
+    box-shadow: 0 6px 20px 0 rgba(124, 58, 237, 0.6) !important;
+    transform: translateY(-1px);
+}
+
+.mat-mdc-button {
+    color: var(--text-secondary) !important;
+    border-radius: 8px !important;
+}
+
+.mat-mdc-button:hover {
+    color: var(--accent-color) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6d28d9;
+}

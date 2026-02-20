@@ -1,0 +1,128 @@
+[
+    {
+        "id": 1,
+        "movieId": 1,
+        "theatreId": 1,
+        "startTime": "2023-10-27T10:00:00",
+        "screen": "Screen 1",
+        "price": 350,
+        "seats": []
+    },
+    {
+        "id": 2,
+        "movieId": 1,
+        "theatreId": 1,
+        "startTime": "2023-10-27T14:00:00",
+        "screen": "Screen 1",
+        "price": 400,
+        "seats": []
+    },
+    {
+        "id": 3,
+        "movieId": 1,
+        "theatreId": 2,
+        "startTime": "2023-10-27T11:00:00",
+        "screen": "IMAX Screen",
+        "price": 500,
+        "seats": []
+    },
+    {
+        "id": 4,
+        "movieId": 2,
+        "theatreId": 1,
+        "startTime": "2023-10-27T18:00:00",
+        "screen": "Screen 2",
+        "price": 300,
+        "seats": []
+    },
+    {
+        "id": 5,
+        "movieId": 2,
+        "theatreId": 3,
+        "startTime": "2023-10-27T20:00:00",
+        "screen": "VIP Screen",
+        "price": 800,
+        "seats": []
+    },
+    {
+        "id": 6,
+        "movieId": 3,
+        "theatreId": 1,
+        "startTime": "2023-10-27T13:00:00",
+        "screen": "Screen 3",
+        "price": 350,
+        "seats": []
+    },
+    {
+        "id": 7,
+        "movieId": 3,
+        "theatreId": 2,
+        "startTime": "2023-10-27T16:30:00",
+        "screen": "IMAX Screen",
+        "price": 550,
+        "seats": []
+    },
+    {
+        "id": 8,
+        "movieId": 3,
+        "theatreId": 3,
+        "startTime": "2023-10-27T21:00:00",
+        "screen": "Gold Class",
+        "price": 900,
+        "seats": []
+    },
+    {
+        "id": 9,
+        "movieId": 4,
+        "theatreId": 2,
+        "startTime": "2023-10-27T09:00:00",
+        "screen": "IMAX 3D",
+        "price": 600,
+        "seats": []
+    },
+    {
+        "id": 10,
+        "movieId": 4,
+        "theatreId": 2,
+        "startTime": "2023-10-27T15:00:00",
+        "screen": "IMAX 3D",
+        "price": 650,
+        "seats": []
+    },
+    {
+        "id": 11,
+        "movieId": 4,
+        "theatreId": 1,
+        "startTime": "2023-10-27T19:30:00",
+        "screen": "4DX Screen",
+        "price": 700,
+        "seats": []
+    },
+    {
+        "id": 12,
+        "movieId": 5,
+        "theatreId": 1,
+        "startTime": "2023-10-27T11:30:00",
+        "screen": "Screen 4",
+        "price": 300,
+        "seats": []
+    },
+    {
+        "id": 13,
+        "movieId": 5,
+        "theatreId": 3,
+        "startTime": "2023-10-27T16:00:00",
+        "screen": "Kids Hall",
+        "price": 350,
+        "seats": []
+    },
+    {
+        "id": 14,
+        "movieId": 5,
+        "theatreId": 1,
+        "startTime": "2023-10-27T20:30:00",
+        "screen": "Screen 4",
+        "price": 320,
+        "seats": []
+    }
+]

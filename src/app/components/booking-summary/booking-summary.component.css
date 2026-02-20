@@ -1,0 +1,151 @@
+.container {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+mat-card {
+    background-color: #1e1e1e;
+    color: white;
+    border: 1px solid #333;
+}
+
+mat-card-title {
+    color: #fff;
+}
+
+mat-card-subtitle {
+    color: #aaa;
+}
+
+.details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.value {
+    color: #eee;
+    font-weight: 500;
+    text-align: right;
+}
+
+.movie-title {
+    font-size: 1.1rem;
+    color: #ff4081;
+}
+
+.seat-badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.seat-badges span {
+    background-color: #333;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #ff4081;
+}
+
+.divider {
+    height: 1px;
+    background-color: #333;
+    margin: 8px 0;
+}
+
+.total .value {
+    font-size: 1.4rem;
+    color: #ff4081;
+}
+
+/* Payment Form */
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+::ng-deep .mat-mdc-form-field-input-control {
+    color: white !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+    background-color: #334155 !important;
+    /* Slate 700 - Lighter */
+    border-radius: 8px 8px 0 0;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper:not(.mdc-text-field--disabled) .mdc-floating-label {
+    color: #cbd5e1 !important;
+    /* Light Grey Text */
+}
+
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    color: #cbd5e1 !important;
+}
+
+.actions {
+    margin-top: 16px;
+    padding-right: 16px;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    text-align: center;
+    color: #888;
+}
+
+.empty-icon {
+    font-size: 64px;
+    height: 64px;
+    width: 64px;
+    margin-bottom: 20px;
+    color: #333;
+}

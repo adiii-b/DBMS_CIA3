@@ -1,0 +1,44 @@
+.container {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    color: #fff;
+}
+
+.title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.showtime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.showtime-card {
+    background: #333;
+    color: #eee;
+}
+
+.price {
+    font-size: 1.5rem;
+    color: #69F0AE;
+    /* Accent green */
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+button {
+    width: 100%;
+}
+
+.no-shows {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #888;
+    margin-top: 40px;
+}

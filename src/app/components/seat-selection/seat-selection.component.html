@@ -1,0 +1,72 @@
+<div class="container">
+    <div class="screen-container">
+        <div class="screen"></div>
+        <div class="screen-text">SCREEN</div>
+    </div>
+
+    <div class="seat-grid" *ngIf="seatLayout.length > 0; else loading">
+        <div *ngFor="let row of seatLayout" class="seat-row">
+            <div class="row-label">{{ row[0].row }}</div>
+            <div *ngFor="let seat of row" class="seat-wrapper" [class.available]="seat.status === 'available'"
+                [class.booked]="seat.status === 'booked'" [class.selected]="seat.status === 'selected'"
+                [class.premium]="seat.type === 'premium'" (click)="toggleSeat(seat)">
+                <!-- SVG Seat Icon -->
+                <svg width="40" height="40" viewBox="0 0 100 100" class="seat-icon">
+                    <path
+                        d="M 20 60 C 20 40 25 30 50 30 C 75 30 80 40 80 60 L 80 80 C 80 90 70 95 50 95 C 30 95 20 90 20 80 Z"
+                        class="seat-back" />
+                    <rect x="15" y="60" width="10" height="30" rx="5" class="arm-rest left" />
+                    <rect x="75" y="60" width="10" height="30" rx="5" class="arm-rest right" />
+                    <path d="M 25 80 L 75 80 L 75 90 L 25 90 Z" class="seat-cushion" />
+                </svg>
+                <span class="seat-number" *ngIf="seat.status !== 'booked'">{{ seat.number }}</span>
+                <mat-icon *ngIf="seat.status === 'booked'" class="booked-icon">close</mat-icon>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #loading>
+        <div class="loading-state">
+            <p>Loading seats...</p>
+            <mat-icon class="spin">sync</mat-icon>
+        </div>
+    </ng-template>
+
+    <div class="legend">
+        <div class="legend-item">
+            <div class="seat-wrapper available small">
+                <div class="seat-icon-mock"></div>
+            </div> Available
+        </div>
+        <div class="legend-item">
+            <div class="seat-wrapper selected small">
+                <div class="seat-icon-mock"></div>
+            </div> Selected
+        </div>
+        <div class="legend-item">
+            <div class="seat-wrapper booked small">
+                <div class="seat-icon-mock"></div>
+            </div> Booked
+        </div>
+        <div class="legend-item">
+            <div class="seat-wrapper premium available small">
+                <div class="seat-icon-mock"></div>
+            </div> Premium
+        </div>
+    </div>
+
+    <div class="booking-footer">
+        <div class="price-info">
+            <span class="label">Total Price</span>
+            <span class="value">{{ totalPrice | currency:'INR' }}</span>
+        </div>
+        <div class="selected-info">
+            <span class="label">Seats</span>
+            <span class="value">{{ getSelectedSeatsString() || 'None' }}</span>
+        </div>
+        <button mat-raised-button color="primary" class="confirm-btn" [disabled]="selectedSeats.length === 0"
+            (click)="proceedToBooking()">
+            Proceed to Payment
+        </button>
+    </div>
+</div>

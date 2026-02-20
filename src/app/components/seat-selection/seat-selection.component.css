@@ -1,0 +1,227 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    padding-bottom: 100px;
+    background-color: var(--bg-dark);
+    min-height: 100vh;
+}
+
+.screen-container {
+    perspective: 1200px;
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.screen {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+    height: 70px;
+    width: 60%;
+    max-width: 500px;
+    transform: rotateX(-45deg) scale(0.9);
+    box-shadow: 0 40px 80px rgba(255, 255, 255, 0.15), 0 0 30px rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.screen-text {
+    color: var(--text-secondary);
+    letter-spacing: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.seat-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.row-label {
+    width: 20px;
+    color: var(--text-secondary);
+    font-weight: bold;
+}
+
+.seat-wrapper {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.seat-wrapper:hover {
+    transform: scale(1.1);
+}
+
+.seat-icon {
+    width: 100%;
+    height: 100%;
+}
+
+.seat-back,
+.seat-cushion,
+.arm-rest {
+    transition: fill 0.3s ease;
+}
+
+/* Default Available */
+.seat-wrapper.available .seat-back,
+.seat-wrapper.available .seat-cushion,
+.seat-wrapper.available .arm-rest {
+    fill: #475569;
+    /* Slate 600 */
+}
+
+.seat-wrapper.available:hover .seat-back {
+    fill: #64748b;
+    /* Slate 500 */
+}
+
+/* Selected */
+.seat-wrapper.selected .seat-back,
+.seat-wrapper.selected .seat-cushion,
+.seat-wrapper.selected .arm-rest {
+    fill: var(--primary-color) !important;
+    filter: drop-shadow(0 0 5px var(--primary-color));
+}
+
+/* Booked */
+.seat-wrapper.booked .seat-back,
+.seat-wrapper.booked .seat-cushion,
+.seat-wrapper.booked .arm-rest {
+    fill: #1e293b;
+    /* Slate 800 */
+    opacity: 0.5;
+}
+
+.seat-wrapper.booked {
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Premium */
+.seat-wrapper.premium.available .seat-back {
+    fill: #ffd700;
+    opacity: 0.8;
+}
+
+.seat-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
+.booked-icon {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 24px;
+}
+
+.legend {
+    display: flex;
+    gap: 30px;
+    margin-top: 50px;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 16px 32px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.seat-icon-mock {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background-color: #475569;
+}
+
+.legend-item .available .seat-icon-mock {
+    background-color: #475569;
+}
+
+.legend-item .selected .seat-icon-mock {
+    background-color: var(--primary-color);
+}
+
+.legend-item .booked .seat-icon-mock {
+    background-color: #1e293b;
+}
+
+.legend-item .premium .seat-icon-mock {
+    background-color: #ffd700;
+}
+
+.booking-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 16px 32px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 100;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price-info,
+.selected-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.confirm-btn {
+    padding: 8px 32px !important;
+    font-size: 1rem !important;
+}
+
+.loading-state {
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 40px;
+}

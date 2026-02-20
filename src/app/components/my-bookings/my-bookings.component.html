@@ -1,0 +1,46 @@
+<div class="container">
+    <h1 class="page-title">My Bookings</h1>
+
+    <div class="bookings-list" *ngIf="bookings.length > 0; else noBookings">
+        <mat-card *ngFor="let booking of bookings" class="booking-card">
+            <div class="card-content">
+                <div class="movie-poster">
+                    <img [src]="booking.movie.posterUrl" [alt]="booking.movie.title">
+                </div>
+                <div class="booking-details">
+                    <h2 class="movie-title">{{ booking.movie.title }}</h2>
+                    <div class="info-row">
+                        <mat-icon>place</mat-icon>
+                        <span>{{ booking.theatre.name }} | {{ booking.theatre.location }}</span>
+                    </div>
+                    <div class="info-row">
+                        <mat-icon>event</mat-icon>
+                        <span>{{ booking.bookingDate | date:'medium' }}</span>
+                    </div>
+                    <div class="info-row">
+                        <mat-icon>confirmation_number</mat-icon>
+                        <div class="seats">
+                            <span *ngFor="let seat of booking.seats" class="seat-badge">
+                                {{ seat.row }}{{ seat.number }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="booking-status">
+                    <span class="status-badge">{{ booking.status | titlecase }}</span>
+                    <span class="amount">{{ booking.totalAmount | currency:'INR' }}</span>
+                    <span class="order-id">ID: {{ booking.id }}</span>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+
+    <ng-template #noBookings>
+        <div class="empty-state">
+            <mat-icon class="empty-icon">sentiment_dissatisfied</mat-icon>
+            <h2>No bookings yet</h2>
+            <p>You haven't booked any tickets yet. Go ahead and watch a movie!</p>
+            <button mat-raised-button color="primary" routerLink="/movies">Browse Movies</button>
+        </div>
+    </ng-template>
+</div>

@@ -1,0 +1,43 @@
+<div class="detail-container" *ngIf="movie$ | async as movie; else loading">
+    <div class="backdrop" [style.backgroundImage]="'url(' + movie.backdropUrl + ')'">
+        <div class="overlay"></div>
+        <div class="content-wrapper">
+            <div class="poster-wrapper">
+                <img [src]="movie.posterUrl" [alt]="movie.title" class="poster">
+            </div>
+            <div class="info-wrapper">
+                <h1 class="title">{{ movie.title }}</h1>
+                <div class="meta">
+                    <span class="rating">★ {{ movie.rating }}/10</span>
+                    <span class="dot">•</span>
+                    <span class="duration">{{ movie.duration }}</span>
+                    <span class="dot">•</span>
+                    <span class="language">{{ movie.language }}</span>
+                </div>
+                <div class="genres">
+                    <span *ngFor="let genre of movie.genre" class="genre-pill">{{ genre }}</span>
+                </div>
+                <p class="description">{{ movie.description }}</p>
+
+                <div class="cast-section">
+                    <h3>Cast</h3>
+                    <p>{{ movie.cast.join(', ') }}</p>
+                </div>
+
+                <div class="actions">
+                    <button mat-raised-button color="primary" class="book-btn"
+                        [routerLink]="['/book', movie.id, 'showtime']">
+                        <mat-icon>confirmation_number</mat-icon>
+                        Book Tickets
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #loading>
+    <div class="loading-container">
+        <p>Loading movie details...</p>
+    </div>
+</ng-template>

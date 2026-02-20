@@ -1,0 +1,87 @@
+<div class="container" *ngIf="booking$ | async as booking; else noBooking">
+    <div class="layout-grid">
+        <!-- Summary Section -->
+        <mat-card class="summary-card">
+            <mat-card-header>
+                <mat-icon mat-card-avatar color="primary">receipt</mat-icon>
+                <mat-card-title>Booking Summary</mat-card-title>
+                <mat-card-subtitle>Order ID: {{ booking.id }}</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+                <div class="details-list">
+                    <div class="detail-row">
+                        <span class="label">Movie</span>
+                        <span class="value movie-title">{{ booking.movie.title }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Theatre</span>
+                        <span class="value">{{ booking.theatre.name }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Time</span>
+                        <span class="value">{{ booking.bookingDate | date:'medium' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Seats</span>
+                        <div class="seat-badges">
+                            <span *ngFor="let seat of booking.seats">{{ seat.row }}{{ seat.number }}</span>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="detail-row total">
+                        <span class="label">Total Amount</span>
+                        <span class="value total-price">{{ booking.totalAmount | currency:'INR' }}</span>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Payment Section -->
+        <mat-card class="payment-card">
+            <mat-card-header>
+                <mat-icon mat-card-avatar>credit_card</mat-icon>
+                <mat-card-title>Payment Details</mat-card-title>
+                <mat-card-subtitle>Secure Checkout</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+                <form [formGroup]="paymentForm" class="payment-form">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Cardholder Name</mat-label>
+                        <input matInput formControlName="cardholderName" placeholder="John Doe">
+                        <mat-error *ngIf="paymentForm.get('cardholderName')?.hasError('required')">Name is
+                            required</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Card Number (10 digits)</mat-label>
+                        <input matInput formControlName="cardNumber" placeholder="1234567890" maxlength="10">
+                        <mat-error *ngIf="paymentForm.get('cardNumber')?.hasError('required')">Card number is
+                            required</mat-error>
+                        <mat-error *ngIf="paymentForm.get('cardNumber')?.hasError('pattern')">Must be 10 digits
+                        </mat-error>
+                    </mat-form-field>
+                </form>
+            </mat-card-content>
+
+            <mat-card-actions align="end" class="actions">
+                <button mat-button (click)="cancelBooking()" [disabled]="isProcessing">Cancel</button>
+                <button mat-raised-button color="primary" (click)="processPayment()"
+                    [disabled]="paymentForm.invalid || isProcessing">
+                    <span *ngIf="!isProcessing">Confirm Payment</span>
+                    <mat-spinner *ngIf="isProcessing" diameter="20" color="accent"></mat-spinner>
+                </button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+
+<ng-template #noBooking>
+    <div class="empty-state">
+        <mat-icon class="empty-icon">event_seat</mat-icon>
+        <h2>No Booking Found</h2>
+        <p>Please select a movie to book tickets.</p>
+        <button mat-raised-button color="primary" routerLink="/movies">Browse Movies</button>
+    </div>
+</ng-template>

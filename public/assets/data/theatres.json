@@ -1,0 +1,36 @@
+[
+    {
+        "id": 1,
+        "name": "PVR Cinemas: Director's Cut",
+        "location": "Ambience Mall, Vasant Kunj",
+        "facilities": [
+            "Dolby Atmos",
+            "Recliner Seats",
+            "Gourmet Food",
+            "4DX"
+        ],
+        "image": "https://images.unsplash.com/photo-1517604931442-71053e3e2c3c?q=80&w=2070&auto=format&fit=crop"
+    },
+    {
+        "id": 2,
+        "name": "INOX: Laserplex",
+        "location": "Nehru Place",
+        "facilities": [
+            "IMAX",
+            "Laser Projection",
+            "Dolby 7.1"
+        ],
+        "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop"
+    },
+    {
+        "id": 3,
+        "name": "Cinepolis: VIP",
+        "location": "DLF Avenue, Saket",
+        "facilities": [
+            "VIP Lounge",
+            "Butler Service",
+            "3D"
+        ],
+        "image": "https://images.unsplash.com/photo-1595769816263-9b910be24d5f?q=80&w=2079&auto=format&fit=crop"
+    }
+]

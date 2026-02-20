@@ -1,0 +1,25 @@
+<div class="container" *ngIf="movie$ | async as movie">
+    <h2 class="title">Showtimes for {{ movie.title }}</h2>
+
+    <div class="showtime-grid" *ngIf="showtimes$ | async as showtimes">
+        <mat-card *ngFor="let showtime of showtimes" class="showtime-card">
+            <mat-card-header>
+                <mat-card-title>{{ showtime.screen }}</mat-card-title>
+                <mat-card-subtitle>{{ showtime.startTime | date:'shortTime' }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <p class="price">{{ showtime.price | currency:'INR' }}</p>
+            </mat-card-content>
+            <mat-card-actions align="end">
+                <button mat-raised-button color="accent"
+                    [routerLink]="['/book', movie.id, 'theatre', showtime.theatreId, 'showtime', showtime.id, 'seats']">
+                    Select Seats
+                </button>
+            </mat-card-actions>
+        </mat-card>
+
+        <div *ngIf="showtimes.length === 0" class="no-shows">
+            <p>No showtimes available for this movie.</p>
+        </div>
+    </div>
+</div>

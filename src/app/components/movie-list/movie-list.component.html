@@ -1,0 +1,19 @@
+<div class="container">
+    <h2 class="section-title">Now Showing</h2>
+    <div class="movie-grid">
+        <mat-card *ngFor="let movie of movies$ | async" class="movie-card">
+            <img mat-card-image [src]="movie.posterUrl" [alt]="movie.title">
+            <mat-card-content>
+                <h3 class="movie-title">{{ movie.title }}</h3>
+                <p class="movie-genre">{{ movie.genre.join(', ') }}</p>
+                <div class="movie-meta">
+                    <span class="rating">★ {{ movie.rating }}</span>
+                    <span class="duration">{{ movie.duration }}</span>
+                </div>
+            </mat-card-content>
+            <mat-card-actions>
+                <button mat-raised-button color="primary" [routerLink]="['/movie', movie.id]">Book Now</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>

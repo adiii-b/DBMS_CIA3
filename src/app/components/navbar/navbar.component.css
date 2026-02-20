@@ -1,0 +1,52 @@
+.navbar {
+    background: rgba(15, 23, 42, 0.85) !important;
+    /* GLass effect with dark blue */
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: var(--text-primary);
+    padding: 0 24px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    margin-right: 20px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+button {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+    color: var(--text-secondary) !important;
+    transition: all 0.3s ease;
+    font-family: 'Outfit', sans-serif;
+}
+
+button:hover {
+    color: var(--accent-color) !important;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.active-link {
+    color: var(--primary-color) !important;
+    background: rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 4px;
+}
